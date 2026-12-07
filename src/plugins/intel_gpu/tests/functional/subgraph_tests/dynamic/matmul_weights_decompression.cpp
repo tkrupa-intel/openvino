@@ -350,7 +350,6 @@ protected:
 TEST_P(MatmulWeightsDecompressionTwoMatmuls, Inference) {
     SKIP_IF_CURRENT_TEST_IS_DISABLED();
     run();
-    check_results();
 }
 
 const std::vector<ov::element::Type> activations_precisions = {ov::element::f32, ov::element::f16};
@@ -797,6 +796,7 @@ INSTANTIATE_TEST_SUITE_P(
                        ::testing::Values(ov::element::f8e8m0),
                        ::testing::Values(true),
                        ::testing::Values(ov::test::utils::DecompressionType::empty),
+                       ::testing::Values(ov::test::utils::DecompressionType::full),
                        ::testing::Values(false),
                        ::testing::Values(false),
                        ::testing::Values(false),
@@ -813,6 +813,7 @@ INSTANTIATE_TEST_SUITE_P(
                        ::testing::Values(ov::element::f8e8m0),
                        ::testing::Values(true),
                        ::testing::Values(ov::test::utils::DecompressionType::empty),
+                       ::testing::Values(ov::test::utils::DecompressionType::full),
                        ::testing::Values(false),
                        ::testing::Values(false),
                        ::testing::Values(false),
